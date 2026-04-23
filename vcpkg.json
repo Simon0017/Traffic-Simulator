@@ -1,0 +1,9 @@
+{
+    "name":"traffic-sim",
+    "version":"0.0.0",
+    "description":"Traffic simulation of roads and Route recommendation based on Directed Graphs and R-Trees",
+    "dependencies":[
+        "fmt",
+        "nlohmann-json"
+    ]
+}
