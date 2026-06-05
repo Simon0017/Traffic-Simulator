@@ -6,10 +6,17 @@
 
 #include"net_models.hpp"
 #include"traffic_simulation.hpp"
+#include"vehicles.hpp"
 #include"utils.hpp"
+#include<thread>
 
 using namespace std;
 using namespace fmt;
+
+TrafficLight & TrafficLight::setStatus(TLColor new_status){
+    this->status = new_status;
+    return *this;
+}
 
 string color_enum_to_string(TLColor color){
     switch (color)
@@ -43,10 +50,10 @@ TrafficSimulator::TrafficSimulator(RoadNetState state){
 }
 
 void TrafficSimulator::assign_traffic_lights(){
-    for (auto & pair : this->road_net_state.all_edges)
+    for (auto & road_pair: this->road_net_state.all_edges)
     {
-        auto& road_name = pair.first;
-        auto& road = pair.second;
+        auto& road_name = road_pair.first;
+        auto& road = road_pair.second;
         int node_a_idx = road.nodes_idx.first;
         bool node_a_t_lighgting = is_lights_needed(node_a_idx,road);
         if (node_a_t_lighgting)
@@ -97,7 +104,7 @@ TrafficLight TrafficSimulator::create_or_get_traffic_light_index(Node junction,E
     string tl_name = fmt::format("{}-{}",node_name,road.name);
 
     string cleaned_name = trim(tl_name);
-    auto it = this->trafficlights.find(tl_name);
+    auto it = this->trafficlights.find(cleaned_name);
 
     if (it != this->trafficlights.end())
     {
@@ -105,8 +112,6 @@ TrafficLight TrafficSimulator::create_or_get_traffic_light_index(Node junction,E
     }
     
     TrafficLight tl;
-    tl.juntion = junction;
-    tl.road = road;
     tl.status = TLColor::RED;
 
     return tl;
@@ -116,7 +121,22 @@ TrafficLight TrafficSimulator::create_or_get_traffic_light_index(Node junction,E
 void TrafficSimulator::update_lights_map(int node_idx,TrafficLight traffic_l,Edge road){
     Node junction = getNodeData(node_idx);
 
+    junction.lights.insert({road.name,&traffic_l});
     this->trafficlights.insert({traffic_l.name,traffic_l});
-    this->node_lights_map[node_idx].push_back({traffic_l.name,road});
-    this->edge_lights_map[road.name].push_back({traffic_l.name,junction});
+}
+
+void TrafficSimulator::simulation(int no_of_vehicles){
+
+    
+}
+
+void TrafficSimulator::normal_control_mode(Node& node){
+    int lights_no = node.lights.size();
+
+    for (auto &light_entry:node.lights)
+    {
+        auto &road_name = light_entry.first;
+        auto &light = light_entry.second;
+    }
+    
 }

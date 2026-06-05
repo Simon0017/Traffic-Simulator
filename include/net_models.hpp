@@ -2,26 +2,40 @@
 #include<string>
 #include<vector>
 #include<map>
+#include"shared_models.hpp"
 
 using namespace std;
-
-struct Node
-{
-    string name;
-
-    Node&  setName(string new_name);
-};
 
 
 struct Edge
 {
     string name;
-    float distance;
+    float distance; //km
     int weight;
     pair<int,int> nodes_idx;
 
     Edge& setWeight(int new_weight);
 };
+
+
+struct Node
+{
+    string name;
+    map<string,TrafficLight*> lights; // edge name-> Traffic light pointer
+    NodeControlMode control_mode;
+    float imbalance_ratio;
+
+    Node&  setName(string new_name);
+
+    bool operator==(const Node& other) const {
+        return name == other.name; 
+    }
+
+    bool operator!=(const Node& other) const{
+        return !(*this == other);
+    }
+};
+
 
 
 class RoadNetGraph

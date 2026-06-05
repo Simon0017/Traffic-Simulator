@@ -4,16 +4,9 @@
 #include<vector>
 
 #include"net_models.hpp"
+#include"shared_models.hpp"
 
 using namespace std;
-
-
-
-enum class TLColor{
-    RED,
-    YELLOW,
-    GREEN,
-};
 
 
 struct RoadNetState
@@ -25,13 +18,7 @@ struct RoadNetState
 };
 
 
-struct TrafficLight
-{
-    string name;
-    Node juntion;
-    Edge road;
-    TLColor status;
-};
+
 
 string color_enum_to_string(TLColor color);
 TLColor string_to_color_enum(const string& color);
@@ -41,8 +28,6 @@ class TrafficSimulator:public RoadNetGraph
 private:
     RoadNetState road_net_state;
     map<string,TrafficLight> trafficlights;
-    map<int,vector<pair<string,Edge>>> node_lights_map; // Maps node idx to pairs of traffic light name and edge
-    map<string,vector<pair<string,Node>>> edge_lights_map; //maps edge name to pairs of traffic lights names and Nodes
 public:
     TrafficSimulator(RoadNetState state);
     ~TrafficSimulator() {}
@@ -51,4 +36,6 @@ public:
     bool is_lights_needed(int juntion_idx,Edge ed);
     TrafficLight create_or_get_traffic_light_index(Node juntion,Edge road);
     void update_lights_map(int node_idx,TrafficLight traffic_l,Edge road);
+    void simulation(int no_of_vehicles);
+    void normal_control_mode(Node& node);
 };

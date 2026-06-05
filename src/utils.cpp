@@ -106,3 +106,18 @@ std::string trim(const std::string& s)
     return std::string(start, end);
 }
 
+Node get_random_point(map<int,Node>& nodes_data){
+    random_device rd;
+    mt19937 gen(rd());
+
+    uniform_int_distribution<> distr(0, nodes_data.size() - 1);
+    int random_index = distr(gen);
+    auto it = nodes_data.find(random_index);
+    if (it != nodes_data.end())
+    {
+        return it->second;
+    }
+
+    return Node(); // Return an empty Node if not found
+}
+
